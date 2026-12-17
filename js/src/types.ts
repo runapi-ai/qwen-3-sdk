@@ -28,8 +28,6 @@ export interface TextToImageParams {
   output_format?: OutputFormat;
   /** Expand the prompt before generation. */
   enable_prompt_expansion?: boolean;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   /** Content to avoid in the generated image (up to 5000 chars). */
   negative_prompt?: string;
   /** Webhook URL for async completion notifications. */
@@ -50,8 +48,6 @@ export interface EditImageParams {
   enable_prompt_expansion?: boolean;
   /** Integer seed for reproducible results. */
   seed?: number;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   /** Content to avoid in the generated image (up to 5000 chars). */
   negative_prompt?: string;
   /** Webhook URL for async completion notifications. */

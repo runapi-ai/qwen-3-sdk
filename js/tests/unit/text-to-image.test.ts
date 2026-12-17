@@ -26,7 +26,6 @@ describe('TextToImage', () => {
         output_format: 'png',
         seed: 42,
         enable_prompt_expansion: true,
-        enable_safety_checker: false,
         negative_prompt: 'blur',
       });
 
@@ -42,7 +41,6 @@ describe('TextToImage', () => {
             output_format: 'png',
             seed: 42,
             enable_prompt_expansion: true,
-            enable_safety_checker: false,
             negative_prompt: 'blur',
           },
         }

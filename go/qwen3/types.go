@@ -13,7 +13,6 @@ type TextToImageParams struct {
 	AspectRatio           string `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio; Default: 16:9"`
 	OutputFormat          string `json:"output_format,omitempty" help:"optional; output image format; Default: png"`
 	EnablePromptExpansion *bool  `json:"enable_prompt_expansion,omitempty" help:"optional; expand the prompt before generation; Default: true"`
-	EnableSafetyChecker   *bool  `json:"enable_safety_checker,omitempty" help:"optional; check generated content for safety; Default: false"`
 	NegativePrompt        string `json:"negative_prompt,omitempty" help:"optional; content to avoid; up to 5000 characters"`
 	Seed                  *int   `json:"seed,omitempty" help:"optional; integer seed from 0 to 2147483647; Default: 1"`
 	CallbackURL           string `json:"callback_url,omitempty" help:"optional; webhook URL for asynchronous task updates"`
@@ -29,7 +28,6 @@ type EditImageParams struct {
 	AspectRatio           string   `json:"aspect_ratio,omitempty" help:"optional; output aspect ratio; Default: 16:9"`
 	OutputFormat          string   `json:"output_format,omitempty" help:"optional; output image format; Default: png"`
 	EnablePromptExpansion *bool    `json:"enable_prompt_expansion,omitempty" help:"optional; expand the prompt before generation; Default: true"`
-	EnableSafetyChecker   *bool    `json:"enable_safety_checker,omitempty" help:"optional; check generated content for safety; Default: false"`
 	NegativePrompt        string   `json:"negative_prompt,omitempty" help:"optional; content to avoid; up to 5000 characters"`
 	Seed                  *int     `json:"seed,omitempty" help:"optional; integer seed from 0 to 2147483647; Default: 1"`
 	CallbackURL           string   `json:"callback_url,omitempty" help:"optional; webhook URL for asynchronous task updates"`
@@ -37,10 +35,10 @@ type EditImageParams struct {
 
 // AsyncTaskResponse implements core.TaskResponse for async task polling.
 type AsyncTaskResponse struct {
-	Usage *core.TaskUsage `json:"usage,omitempty"`
-	ID     string     `json:"id"`
-	Status TaskStatus `json:"status"`
-	Error  string     `json:"error,omitempty"`
+	Usage  *core.TaskUsage `json:"usage,omitempty"`
+	ID     string          `json:"id"`
+	Status TaskStatus      `json:"status"`
+	Error  string          `json:"error,omitempty"`
 }
 
 func (r AsyncTaskResponse) GetID() string     { return r.ID }

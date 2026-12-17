@@ -13,7 +13,6 @@ public final class EditImageParams {
   private final String aspectRatio;
   private final String outputFormat;
   private final Boolean enablePromptExpansion;
-  private final Boolean enableSafetyChecker;
   private final String negativePrompt;
   private final Integer seed;
   private final String callbackUrl;
@@ -26,7 +25,6 @@ public final class EditImageParams {
     this.aspectRatio = builder.aspectRatio;
     this.outputFormat = builder.outputFormat;
     this.enablePromptExpansion = builder.enablePromptExpansion;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.negativePrompt = builder.negativePrompt;
     this.seed = builder.seed;
     this.callbackUrl = builder.callbackUrl;
@@ -52,7 +50,6 @@ public final class EditImageParams {
     raw.put("aspect_ratio", Qwen3ParamUtils.wireValue(aspectRatio));
     raw.put("output_format", Qwen3ParamUtils.wireValue(outputFormat));
     raw.put("enable_prompt_expansion", Qwen3ParamUtils.wireValue(enablePromptExpansion));
-    raw.put("enable_safety_checker", Qwen3ParamUtils.wireValue(enableSafetyChecker));
     raw.put("negative_prompt", Qwen3ParamUtils.wireValue(negativePrompt));
     raw.put("seed", Qwen3ParamUtils.wireValue(seed));
     raw.put("callback_url", Qwen3ParamUtils.wireValue(callbackUrl));
@@ -70,7 +67,6 @@ public final class EditImageParams {
     private String aspectRatio;
     private String outputFormat;
     private Boolean enablePromptExpansion;
-    private Boolean enableSafetyChecker;
     private String negativePrompt;
     private Integer seed;
     private String callbackUrl;
@@ -123,12 +119,6 @@ public final class EditImageParams {
     /** Sets the prompt expansion toggle. */
     public Builder enablePromptExpansion(boolean value) {
       this.enablePromptExpansion = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 
